@@ -4,19 +4,23 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
+                script {
+                    checkout scm
+                }
             }
         }
-
         stage('Build and Test') {
             steps {
-                sh 'mvn -f complete/pom.xml clean verify'
+                script {
+                    sh 'mvn -f complete/pom.xml clean verify'
+                }
             }
         }
-
-        stage('Docker Build') {
+        stage('Build Docker') {
             steps {
-                sh 'docker build -t spring-boot-complete:latest .'
+                script {
+                    sh 'docker build -t spring-boot-complete:latest .'
+                }
             }
         }
     }
